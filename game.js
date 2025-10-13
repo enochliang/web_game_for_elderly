@@ -356,23 +356,30 @@ export class TempoGame extends Game {
 export class AerobicGame extends Game {
     constructor(config) {
         super(config);
-        this.videoEl = document.getElementById('aerobicVideo');
+        this.containerEl = config.containerEl; // 從 gameManager 傳入的容器
+        this.player = null;
     }
     onStart() {
-        this.videoEl.currentTime = 0;
-        this.videoEl.play().catch(e => console.error("Video autoplay was blocked.", e));
+        this.player = new YT.Player('aerobicVideo', {
+            events: {
+                'onReady': this.onPlayerReady.bind(this),
+                'onStateChange': this.onPlayerStateChange.bind(this)
+            }
+        });
     }
     onPause() {
-        if (!this.videoEl.paused) {
-            this.videoEl.pause();
+        if (this.player && typeof this.player.pauseVideo === 'function') {
+            this.player.pauseVideo();
         }
     }
     onResume() {
-        if (this.videoEl.paused) {
-            this.videoEl.play().catch(e => console.error("Video play on resume failed.", e));
+        if (this.player && typeof this.player.playVideo === 'function') {
+            this.player.playVideo();
         }
     }
     onStop() {
-        this.videoEl.pause();
+        if (this.player && typeof this.player.destroy === 'function') {
+            this.player.destroy(); // 遊戲結束時銷毀播放器，釋放資源
+        }
     }
 }

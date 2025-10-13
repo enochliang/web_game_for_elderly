@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>歡樂遊戲島</title>
+    <title>臺南榮家樂智堂遊戲</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
@@ -99,7 +100,7 @@
     <div id="mainMenu">
         <div class="container mx-auto px-4 py-8 relative z-10">
             <div class="text-center mb-12">
-                <h1 class="text-6xl font-black text-white mb-4 drop-shadow-lg">🎮 歡樂遊戲島 🎮</h1>
+                <h1 class="text-6xl font-black text-white mb-4 drop-shadow-lg">🎮 臺南榮家 樂智堂 活動時間 🎮</h1>
                 <p class="text-2xl text-white/90 font-semibold">創意小遊戲大集合</p>
             </div>
             <div class="grid md:grid-cols-3 gap-8 mb-12">
@@ -314,19 +315,26 @@
         </div>
     </template>
 
+
     <template id="template-aerobic_1">
         <div id="aerobicGameWrapper" class="game-wrapper hidden w-full max-w-4xl">
              <div class="text-center mb-8">
                 <h1 class="text-4xl md:text-5xl font-light text-gray-800">五行健康操</h1>
             </div>
-            <div class="video-container">
-                <video id="aerobicVideo" class="w-full h-full object-cover" controls>
-                    <source src="video/五行健康操.mp4" type="video/mp4">
-                    您的瀏覽器不支援影片播放。
-                </video>
+            <div class="video-container relative" style="padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    id="aerobicVideo" 
+                    class="absolute top-0 left-0 w-full h-full"
+                    src="https://www.youtube.com/embed/RKB4NxhENyY?enablejsapi=1" 
+                    title="五行健康操" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
             </div>
         </div>
     </template>
+    
 
     <div id="sharedPauseScreen" class="hidden fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50">
         <div class="text-center bg-white rounded-3xl shadow-lg p-12">
